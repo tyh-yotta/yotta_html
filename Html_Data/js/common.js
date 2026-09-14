@@ -14,7 +14,24 @@ document.addEventListener('DOMContentLoaded', () => {
     // Render dynamic menus
     renderMainMenu();
     renderSidebar();
+    setupSplitScroll();
 });
+
+// 產品頁左右分欄各自捲動：計算固定表頭 (navbar + page-header) 的高度，寫入 --pane-top
+function setupSplitScroll() {
+    const layout = document.querySelector('.main-layout');
+    if (!layout || !layout.querySelector('.sidebar') || !layout.querySelector('.content-area')) return;
+    const apply = () => {
+        if (window.innerWidth <= 992) { layout.classList.remove('split-scroll'); return; }
+        const nav = document.querySelector('.navbar');
+        const ph = document.querySelector('.page-header');
+        const top = (nav ? nav.offsetHeight : 0) + (ph ? ph.offsetHeight : 0) + 8;
+        layout.style.setProperty('--pane-top', top + 'px');
+        layout.classList.add('split-scroll');
+    };
+    apply();
+    window.addEventListener('resize', apply);
+}
 
 // Render main top navigation menu and footer links
 function renderMainMenu() {
@@ -86,7 +103,9 @@ function renderSidebar() {
             
             let isItemActive = false;
             if (currentPath === 'product.html' && activeSeries) {
-                if ((item.title_en && item.title_en.includes(activeSeries)) || (item.title_zh && item.title_zh.includes(activeSeries))) {
+                // item.series 有定義時以它為準 (null 代表永不匹配)，否則退回用名稱包含判斷
+                if (('series' in item) ? (item.series === activeSeries)
+                    : ((item.title_en && item.title_en.includes(activeSeries)) || (item.title_zh && item.title_zh.includes(activeSeries)))) {
                     isItemActive = true;
                 }
             } else {
@@ -105,6 +124,11 @@ function renderSidebar() {
         });
         
         const groupTitle = isEn ? group.title_en : group.title_zh;
+        // 若主分類有自己的總覽頁 (group.link) 且目前就在該頁，也視為啟用
+        if (group.link && group.link.split('/').pop() === currentPath) {
+            hasActiveItem = true;
+            anyItemActive = true;
+        }
         // Determine if group should be open
         let isGroupOpen = hasActiveItem;
         // If we are on index.html or another page without any active sidebar item, fallback to default isOpen

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATP2 Datasheet</title>
+<style>
+  :root{ --accent:#2aa99e; --tbl-head:#4f81bd; --tbl-label:#dce6f1; --tbl-zebra:#eef3fa; --tbl-line:#9fb6d6; --ink:#1a1a1a; --muted:#555; --highlight:#c00000; }
+  @page{ size:A4 portrait; margin:12mm 12mm 10mm 12mm; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{ font-family:'Segoe UI','Noto Sans','Helvetica Neue',Arial,sans-serif; color:var(--ink); background:#e9eaee; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .sheet{ width:186mm; min-height:273mm; margin:10mm auto; background:#fff; box-shadow:0 2px 14px rgba(0,0,0,.18); padding:0; }
+  .sheet + .sheet{ break-before:page; }
+  @media print{ body{ background:#fff; } .sheet{ width:auto; min-height:auto; margin:0; box-shadow:none; } }
+  .cat{ font-size:17pt; font-weight:700; line-height:1.25; }
+  .subcat{ font-size:11pt; color:var(--muted); margin:1mm 0 2.5mm; }
+  .banner{ background:var(--accent); color:#fff; font-size:19pt; font-weight:800; letter-spacing:.5px; text-align:center; padding:2.4mm 0; border-radius:1px; }
+  .body{ display:flex; gap:6mm; margin-top:3mm; }
+  .overview{ flex:1 1 58%; min-width:0; }
+  .media{ flex:0 0 38%; display:flex; flex-direction:column; align-items:center; }
+  .overview h2{ font-size:12pt; font-weight:700; margin:0 0 1.5mm; }
+  .overview ul{ list-style:none; margin:0; padding:0; }
+  .overview li{ font-size:9.3pt; line-height:1.5; }
+  .overview li::before{ content:"\203B"; margin-right:1mm; }
+  .overview li.hl{ color:var(--highlight); font-weight:700; text-decoration:underline; }
+  .overview li .emph{ font-size:1.3em; font-weight:800; letter-spacing:.2px; }
+  .media img{ display:block; width:100%; max-height:108mm; object-fit:contain; border:1px solid #ccc; }
+  .media .cap{ font-size:8.5pt; color:var(--muted); margin-top:1.5mm; text-align:center; }
+  .media .ph{ width:100%; height:95mm; border:1.5px dashed #b9b9b9; background:#f6f7f9; color:#8a8f98; display:flex; align-items:center; justify-content:center; text-align:center; font-size:9pt; padding:4mm; }
+  table.spec{ width:100%; border-collapse:collapse; margin-top:4mm; font-size:8.8pt; line-height:1.35; }
+  table.spec th, table.spec td{ border:1px solid var(--tbl-line); padding:1.5mm 2mm; vertical-align:middle; }
+  table.spec tr.thead th{ background:var(--tbl-head); color:#fff; font-size:11pt; text-align:left; }
+  table.spec td.lbl{ background:var(--tbl-label); font-weight:700; width:34%; white-space:nowrap; }
+  body.twocol table.spec tbody tr:nth-child(even):not(.grp) td:not(.lbl){ background:var(--tbl-zebra); }
+  table.spec tbody tr.grp td{ background:var(--tbl-head); color:#fff; font-weight:700; font-size:9.5pt; letter-spacing:.3px; }
+  body.twocol table.spec td.lbl{ width:16%; white-space:normal; }
+  body.twocol table.spec td{ font-size:8.2pt; }
+  table.spec td.e{ background:#fff !important; }
+  .footer{ text-align:center; color:var(--muted); font-size:8.5pt; margin-top:4mm; }
+  .footer a{ color:var(--muted); text-decoration:none; }
+  .year{ text-align:right; color:var(--muted); font-size:8pt; margin-top:1.5mm; }
+  .map-title{ font-size:16pt; font-weight:800; margin:0 0 1mm; }
+  .map-title .scope{ font-size:9pt; font-weight:400; color:#333; }
+  table.map{ width:100%; border-collapse:collapse; font-size:8pt; line-height:1.3; margin-top:2.5mm; }
+  table.map th, table.map td{ border:1px solid var(--tbl-line); padding:1mm 1.6mm; vertical-align:middle; }
+  table.map caption{ caption-side:top; background:#dbe5f1; font-weight:700; font-size:9.5pt; padding:1.2mm; text-align:center; border:1px solid var(--tbl-line); border-bottom:none; }
+  table.map thead th{ background:var(--tbl-head); color:#fff; text-align:left; }
+  table.map thead{ display:table-header-group; }
+  table.map tr{ break-inside:avoid; }
+  table.map td.c, table.map th.c{ text-align:center; white-space:nowrap; }
+  table.map tbody tr:nth-child(even) td{ background:var(--tbl-zebra); }
+  .map-gap{ height:4mm; }
+  body.compact table.spec{ font-size:7.4pt; margin-top:2.5mm; }
+  body.compact table.spec th, body.compact table.spec td{ padding:0.6mm 2mm; }
+  body.compact table.spec tr.thead th{ font-size:9.5pt; }
+  body.compact table.spec tbody tr.grp td{ font-size:8pt; }
+  body.compact .media img{ max-height:80mm; }
+  body.compact .overview li{ font-size:8.2pt; line-height:1.3; }
+  body.compact .body{ margin-top:2mm; }
+  body.compact .banner{ padding:1.8mm 0; }
+  body.twocol .media img{ max-height:70mm; }
+  body.twocol .footer{ margin-top:2mm; }
+  body.twocol .year{ margin-top:0.4mm; font-size:7.5pt; }
+  body.twocol .media img{ max-height:66mm; }
+  body.twocol table.spec{ margin-top:1.5mm; }
+  body.tightmap table.map{ line-height:1.25; }
+</style>
+</head>
+<body class="">
+
+<div class="sheet">
+  <div class="cat">Text Panel</div>
+  <div class="subcat">Text Panel for Programmable Automation Controllers</div>
+  <div class="banner">ATP2</div>
+  <div class="body">
+    <div class="overview">
+      <h2>● Overview</h2>
+      <ul>
+        <li>For A-51x / A-52x / A-61x / A-62x series programmable automation controllers</li>
+        <li>Plug and play, no programming required</li>
+        <li>Multi-language configuration and display</li>
+        <li>Program parameters can be edited and saved while running</li>
+        <li>Enhanced password and security functions</li>
+        <li>Varied display objects — marquee text, bar graphs, indicators and more</li>
+        <li>External function keys with simultaneous dual-screen display</li>
+        <li>Digital oscilloscope function tracks several analog values at once</li>
+        <li>Configurable start-up screen</li>
+        <li>RS-485 communication interface</li>
+        <li>Screen resolution: 192 × 64 pixels</li>
+        <li>Dual watchdog timers</li>
+        <li>Surge protection</li>
+        <li>IP65 rated</li>
+      </ul>
+    </div>
+    <div class="media">
+      <img class="photo" src="img/ATP.png" alt="ATP2 product photo" onerror="this.style.display=&#39;none&#39;;this.nextElementSibling.style.display=&#39;flex&#39;;"><div class="ph" style="display:none">Product photo appears here<br>img/ATP.png<br>(ATP2 panel view, PNG)</div>
+      <div class="cap">ATP2 4.3″ STN Text Panel</div>
+    </div>
+  </div>
+  <table class="spec">
+      <tr class="thead"><th>Model</th><th>ATP2</th></tr>
+      <tbody>
+      <tr><td class="lbl">Power Input</td><td>10~30VDC / 24VAC</td></tr>
+      <tr><td class="lbl">Display</td><td>4.3″ STN LCD</td></tr>
+      <tr><td class="lbl">Resolution</td><td>192 × 64 pixels</td></tr>
+      <tr><td class="lbl">LCD Lifetime</td><td>50,000 hours or more</td></tr>
+      <tr><td class="lbl">Display Size</td><td>96 × 32 mm</td></tr>
+      <tr><td class="lbl">Function Keys</td><td>5, user-definable</td></tr>
+      <tr><td class="lbl">Brightness</td><td>60 cd/m²</td></tr>
+      <tr><td class="lbl">Color</td><td>Monochrome</td></tr>
+      <tr><td class="lbl">Contrast</td><td>Potentiometer adjustment</td></tr>
+      <tr><td class="lbl">Communication Interface</td><td>RS-485</td></tr>
+      <tr><td class="lbl">Operating Temperature</td><td>−10 to +55 °C</td></tr>
+      <tr><td class="lbl">Protection Class</td><td>IP65 (front panel)</td></tr>
+      <tr><td class="lbl">Mounting</td><td>35 mm DIN rail or wall mounting</td></tr>
+      <tr><td class="lbl">Dimensions (W x H x D)</td><td>157.9 × 86.4 × 28.6 mm</td></tr>
+      </tbody>
+  </table>
+  <div class="footer">For more information, please visit <a href="https://www.yottacontrol.com">www.yottacontrol.com</a></div>
+  <div class="year">© 2026 Yottacontrol</div>
+</div>
+
+
+</body>
+</html>

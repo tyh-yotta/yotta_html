@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A-1013 单机说明书</title>
+<style>
+  :root{ --accent:#2aa99e; --tbl-head:#4f81bd; --tbl-label:#dce6f1; --tbl-zebra:#eef3fa; --tbl-line:#9fb6d6; --ink:#1a1a1a; --muted:#555; --highlight:#c00000; }
+  @page{ size:A4 portrait; margin:12mm 12mm 10mm 12mm; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{ font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif; color:var(--ink); background:#e9eaee; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .sheet{ width:186mm; min-height:273mm; margin:10mm auto; background:#fff; box-shadow:0 2px 14px rgba(0,0,0,.18); padding:0; }
+  .sheet + .sheet{ break-before:page; }
+  @media print{ body{ background:#fff; } .sheet{ width:auto; min-height:auto; margin:0; box-shadow:none; } }
+  .cat{ font-size:17pt; font-weight:700; line-height:1.25; }
+  .subcat{ font-size:11pt; color:var(--muted); margin:1mm 0 2.5mm; }
+  .banner{ background:var(--accent); color:#fff; font-size:19pt; font-weight:800; letter-spacing:.5px; text-align:center; padding:2.4mm 0; border-radius:1px; }
+  .body{ display:flex; gap:6mm; margin-top:3mm; }
+  .overview{ flex:1 1 58%; min-width:0; }
+  .media{ flex:0 0 38%; display:flex; flex-direction:column; align-items:center; }
+  .overview h2{ font-size:12pt; font-weight:700; margin:0 0 1.5mm; }
+  .overview ul{ list-style:none; margin:0; padding:0; }
+  .overview li{ font-size:9.3pt; line-height:1.5; }
+  .overview li::before{ content:"\203B"; margin-right:1mm; }
+  .overview li.hl{ color:var(--highlight); font-weight:700; text-decoration:underline; }
+  .overview li .emph{ font-size:1.3em; font-weight:800; letter-spacing:.2px; }
+  .media img{ display:block; width:100%; max-height:108mm; object-fit:contain; border:1px solid #ccc; }
+  .media .cap{ font-size:8.5pt; color:var(--muted); margin-top:1.5mm; text-align:center; }
+  .media .ph{ width:100%; height:95mm; border:1.5px dashed #b9b9b9; background:#f6f7f9; color:#8a8f98; display:flex; align-items:center; justify-content:center; text-align:center; font-size:9pt; padding:4mm; }
+  table.spec{ width:100%; border-collapse:collapse; margin-top:4mm; font-size:8.8pt; line-height:1.35; }
+  table.spec th, table.spec td{ border:1px solid var(--tbl-line); padding:1.5mm 2mm; vertical-align:middle; }
+  table.spec tr.thead th{ background:var(--tbl-head); color:#fff; font-size:11pt; text-align:left; }
+  table.spec td.lbl{ background:var(--tbl-label); font-weight:700; width:34%; white-space:nowrap; }
+  body.twocol table.spec tbody tr:nth-child(even):not(.grp) td:not(.lbl){ background:var(--tbl-zebra); }
+  table.spec tbody tr.grp td{ background:var(--tbl-head); color:#fff; font-weight:700; font-size:9.5pt; letter-spacing:.3px; }
+  body.twocol table.spec td.lbl{ width:16%; white-space:normal; }
+  body.twocol table.spec td{ font-size:8.2pt; }
+  table.spec td.e{ background:#fff !important; }
+  .footer{ text-align:center; color:var(--muted); font-size:8.5pt; margin-top:4mm; }
+  .footer a{ color:var(--muted); text-decoration:none; }
+  .year{ text-align:right; color:var(--muted); font-size:8pt; margin-top:1.5mm; }
+  .map-title{ font-size:16pt; font-weight:800; margin:0 0 1mm; }
+  .map-title .scope{ font-size:9pt; font-weight:400; color:#333; }
+  table.map{ width:100%; border-collapse:collapse; font-size:8pt; line-height:1.3; margin-top:2.5mm; }
+  table.map th, table.map td{ border:1px solid var(--tbl-line); padding:1mm 1.6mm; vertical-align:middle; }
+  table.map caption{ caption-side:top; background:#dbe5f1; font-weight:700; font-size:9.5pt; padding:1.2mm; text-align:center; border:1px solid var(--tbl-line); border-bottom:none; }
+  table.map thead th{ background:var(--tbl-head); color:#fff; text-align:left; }
+  table.map thead{ display:table-header-group; }
+  table.map tr{ break-inside:avoid; }
+  table.map td.c, table.map th.c{ text-align:center; white-space:nowrap; }
+  table.map tbody tr:nth-child(even) td{ background:var(--tbl-zebra); }
+  .map-gap{ height:4mm; }
+  body.compact table.spec{ font-size:7.4pt; margin-top:2.5mm; }
+  body.compact table.spec th, body.compact table.spec td{ padding:0.6mm 2mm; }
+  body.compact table.spec tr.thead th{ font-size:9.5pt; }
+  body.compact table.spec tbody tr.grp td{ font-size:8pt; }
+  body.compact .media img{ max-height:80mm; }
+  body.compact .overview li{ font-size:8.2pt; line-height:1.3; }
+  body.compact .body{ margin-top:2mm; }
+  body.compact .banner{ padding:1.8mm 0; }
+  body.twocol .media img{ max-height:70mm; }
+  body.twocol .footer{ margin-top:2mm; }
+  body.twocol .year{ margin-top:0.4mm; font-size:7.5pt; }
+  body.twocol .media img{ max-height:66mm; }
+  body.twocol table.spec{ margin-top:1.5mm; }
+  body.tightmap table.map{ line-height:1.25; }
+</style>
+</head>
+<body class="compact">
+
+<div class="sheet">
+  <div class="cat">远程模块</div>
+  <div class="subcat">RS-485 模拟数字远程模块（2DI / 4AI / 2AO / 2DO）</div>
+  <div class="banner">A-1013</div>
+  <div class="body">
+    <div class="overview">
+      <h2>● 概观</h2>
+      <ul>
+        <li>模拟量输入精确度 16 位</li>
+        <li>模拟量输出精确度 12 位</li>
+        <li>模拟量输入输出支持 0/2~10V (输出 max：10mA)</li>
+        <li>模拟量输入支持 PT-100 or PT-1000（2/3/4-线）</li>
+        <li>通信接口：RS-485 + USB</li>
+        <li>高速 RS-485 通信接口（最高 921600bps）</li>
+        <li>通信接口支持 Modbus RTU / ASCII</li>
+        <li>LED 输入输出状态指示灯</li>
+        <li>操作温度：−20~+75°C</li>
+        <li>5000VDC 隔离电压保护</li>
+        <li>双看门狗定时器</li>
+        <li>抗雷击保护</li>
+        <li>抗静电保护</li>
+        <li class="hl">免费设置监控软件「<span class="emph">Smart Utility</span> / Yotta Utility」</li>
+      </ul>
+    </div>
+    <div class="media">
+      <img class="photo" src="img/A-1013.png" alt="A-1013 产品照" onerror="this.style.display=&#39;none&#39;;this.nextElementSibling.style.display=&#39;flex&#39;;"><div class="ph" style="display:none">放入产品照即显示<br>img/A-1013.png<br>（A-1013 面板图，PNG）</div>
+      <div class="cap">A-1013　2DI / 4AI / 2AO / 2DO（Source 晶体管）模拟数字模块</div>
+    </div>
+  </div>
+  <table class="spec">
+      <tr class="thead"><th>型号</th><th>A-1013</th></tr>
+      <tbody>
+      <tr><td class="lbl">工作电压</td><td>10~30VDC / 24VAC</td></tr>
+      <tr><td class="lbl">数字输入（隔离）</td><td>2*Isolation DI；status low：&lt;1VDC；status high：&gt;5~30VDC</td></tr>
+      <tr><td class="lbl">数字输出（隔离）</td><td>2*（Source 晶体管）</td></tr>
+      <tr><td class="lbl">数字输出连续电流</td><td>10-35VDC（1A）</td></tr>
+      <tr><td class="lbl">通信速率</td><td>2400~921600 bps</td></tr>
+      <tr><td class="lbl">数字输入输出隔离</td><td>YES（5000VDC）</td></tr>
+      <tr><td class="lbl">输入切换速度</td><td>10HZ</td></tr>
+      <tr><td class="lbl">输出切换速度</td><td>Transistor：10HZ</td></tr>
+      <tr><td class="lbl">操作温度</td><td>−20 to +75 °C</td></tr>
+      <tr><td class="lbl">防护等级</td><td>IP20</td></tr>
+      <tr><td class="lbl">安装方式</td><td>35 mm DIN rail or Flush mounting</td></tr>
+      <tr><td class="lbl">尺寸（W x H x D）</td><td>76.4 × 118.2 × 38.5 mm</td></tr>
+      <tr><td class="lbl">模拟量输入通道数</td><td>4（16-bit）</td></tr>
+      <tr><td class="lbl">模拟量输入类型</td><td>2* 0/2~10V；2* PT-100/1000（−200 ~ +600°C）</td></tr>
+      <tr><td class="lbl">模拟量输出通道数</td><td>2（12-bit）</td></tr>
+      <tr><td class="lbl">模拟量输出类型</td><td>0/2~10V (max：10mA)</td></tr>
+      <tr><td class="lbl">模拟量输入阻抗</td><td>Current：100 Ω；RTD：10 MΩ</td></tr>
+      <tr><td class="lbl">模拟量输入/输出有效精度</td><td>±0.1% / ±1%</td></tr>
+      <tr><td class="lbl">通信接口</td><td>RS-485</td></tr>
+      <tr><td class="lbl">通道独立设置</td><td>YES</td></tr>
+      <tr><td class="lbl">采样率</td><td>AI/AO：10 sample/second（total）；DI/DO：100 sample/second（total）</td></tr>
+      <tr><td class="lbl">CMR @ 50/60 Hz</td><td>120 dB</td></tr>
+      <tr><td class="lbl">Span Drift</td><td>±50 ppm/°C</td></tr>
+      <tr><td class="lbl">Zero Drift</td><td>±18 μV/°C</td></tr>
+      <tr><td class="lbl">温度量测范围</td><td>PT-100：−200~+600°C；PT-1000：−200~+600°C</td></tr>
+      </tbody>
+  </table>
+  <div class="footer">更多信息请参考 <a href="https://www.yottacontrol.com">www.yottacontrol.com</a></div>
+</div>
+
+<div class="sheet">
+  <div class="map-title">Address Mapping <span class="scope">( A-1013 )</span></div>
+  <table class="map">
+  <caption>Supported Modbus Code : 01/02/05/15</caption>
+  <thead><tr><th class="c" style="width:15%">Address 0X</th><th>Item</th><th class="c" style="width:7%">NOR</th><th class="c" style="width:7%">INIT*</th><th style="width:30%">NOTE</th></tr></thead><tbody>
+  <tr><td class="c">00001~00002</td><td>0~1 DI Input Signal</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">00017~00018</td><td>0~1 DO Output Value</td><td class="c">R/W</td><td class="c">R/W</td><td></td></tr>
+  <tr><td class="c">00033~00034</td><td>0~1 Power On Digital Output Value</td><td class="c">R</td><td class="c">R/W</td><td></td></tr>
+  <tr><td class="c">00049~00050</td><td>0~1 Communication Fail Safe Value</td><td class="c">R</td><td class="c">R/W</td><td></td></tr>
+  <tr><td class="c">00065~00066</td><td>0~1 Burn-out Signal</td><td class="c">R</td><td class="c">R</td><td>1:Burn-out (2~10V only)</td></tr>
+  <tr><td class="c">00067~00068</td><td>2~3 Burn-out Signal</td><td class="c">R</td><td class="c">R</td><td>1:Burn-out</td></tr>
+  <tr><td class="c">00129~01152</td><td>0~1023 Auxiliary Memory (M Flag)</td><td class="c">R/W</td><td class="c">R/W</td><td></td></tr>
+  </tbody></table>
+  <div class="map-gap"></div>
+  <table class="map">
+  <caption>Supported Modbus Code : 03/04/06/16</caption>
+  <thead><tr><th class="c" style="width:15%">Address 4X</th><th>Item</th><th class="c" style="width:7%">NOR</th><th class="c" style="width:7%">INIT*</th><th style="width:30%">NOTE</th></tr></thead><tbody>
+  <tr><td class="c">40001~40002</td><td>0~1 Current Input Value</td><td class="c">R</td><td class="c">R</td><td>0~10000:0/2~10V</td></tr>
+  <tr><td class="c">40003~40004</td><td>2~3 Current Input Value</td><td class="c">R</td><td class="c">R</td><td>0~8000:-200~+600°C</td></tr>
+  <tr><td class="c">40017~40018</td><td>0~1 Current Output Value</td><td class="c">R/W</td><td class="c">R/W</td><td>0~4000:0/2~10V</td></tr>
+  <tr><td class="c">40033~40034</td><td>Power On Analog Output Value</td><td class="c">R</td><td class="c">R/W</td><td>0~4000:0/2~10V</td></tr>
+  <tr><td class="c">40049~40050</td><td>0~1 Communication Fail Safe Analog Output Value</td><td class="c">R</td><td class="c">R/W</td><td>0~4000:0/2~10V</td></tr>
+  <tr><td class="c">40065~40066</td><td>0~1 Input Type Code</td><td class="c">R</td><td class="c">R/W</td><td>0:2~10V 1: 0~10V</td></tr>
+  <tr><td class="c">40067~40068</td><td>2~3 Input Type Code</td><td class="c">R</td><td class="c">R/W</td><td>0:PT-100α=0.00385 1:PT-100α=0.003916 2:PT-1000α=0.00385 3:PT-1000α=0.003916</td></tr>
+  <tr><td class="c">40081~40082</td><td>0~1 Output Type Code</td><td class="c">R</td><td class="c">R/W</td><td>0:2~10V 1: 0~10V</td></tr>
+  <tr><td class="c">40097~40098</td><td>0~1 Current Input Value</td><td class="c">R</td><td class="c">R</td><td>0~10:0/2~10V</td></tr>
+  <tr><td class="c">40099~40100</td><td>2~3 Current Input Value</td><td class="c">R</td><td class="c">R</td><td>-200~+600:-200~+600°C</td></tr>
+  <tr><td class="c">40113~40114</td><td>0~1 Current Input Value</td><td class="c">R</td><td class="c">R</td><td>0~10:0/2~10V</td></tr>
+  <tr><td class="c">40115~40116</td><td>2~3 Current Input Value</td><td class="c">R</td><td class="c">R</td><td>-328~+1112:-328~+1112°F</td></tr>
+  <tr><td class="c">40129~40130</td><td>0~1 Current Input Value</td><td class="c">R</td><td class="c">R</td><td>0~100:0/2~10V</td></tr>
+  <tr><td class="c">40131~40132</td><td>2~3 Current Input Value</td><td class="c">R</td><td class="c">R</td><td>-2000~+6000:-200.0~+600.0°C</td></tr>
+  <tr><td class="c">40145~40146</td><td>0~1 Current Input Value</td><td class="c">R</td><td class="c">R</td><td>0~100:0/2~10V</td></tr>
+  <tr><td class="c">40147~40148</td><td>2~3 Current Input Value</td><td class="c">R</td><td class="c">R</td><td>-3280~+11120:-328.0~+1112.0°F</td></tr>
+  <tr><td class="c">40161~40164</td><td>0~3 Current Input Value</td><td class="c">R</td><td class="c">R</td><td>0~10000:0.00~100.00% of FSR</td></tr>
+  <tr><td class="c">40177</td><td>Communication Fail Safe Time Setting Value</td><td class="c">R</td><td class="c">R/W</td><td>0~65535:Disable~65535msec</td></tr>
+  <tr><td class="c">40178</td><td>All DI Value</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">40211</td><td>Module Name 1</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">40212</td><td>Module Name 2</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">40213</td><td>Version 1</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">40214</td><td>Version 2</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">40215~40220</td><td>1~6 Mac Serial Number</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">40300</td><td>Module&#x27;s ID in normal mode</td><td class="c">R</td><td class="c">R/W</td><td>1~255</td></tr>
+  <tr><td class="c">40301</td><td>Protocol in normal mode</td><td class="c">R</td><td class="c">R/W</td><td>0: RTU 1: ASCII</td></tr>
+  <tr><td class="c">40302</td><td>Baud rate in normal mode</td><td class="c">R</td><td class="c">R/W</td><td>1:2400 2:4800 3:9600 4:14400 5:19200 6:28800 7:38400 8:57600 9:115200 10:230400 11:460800 12:921600 bps</td></tr>
+  <tr><td class="c">40303</td><td>Parity option in normal mode</td><td class="c">R</td><td class="c">R/W</td><td>0 : None 1 : Odd 2 : Even</td></tr>
+  <tr><td class="c">40304</td><td>Stop bits in normal mode</td><td class="c">R</td><td class="c">R/W</td><td>0 : 1 bit 1 : 2 bit</td></tr>
+  <tr><td class="c">40305</td><td>Time Out Setting in normal mode</td><td class="c">R</td><td class="c">R/W</td><td>0~65535 msec</td></tr>
+  <tr><td class="c">40609~40616</td><td>0~3 Current Input Value</td><td class="c">R</td><td class="c">R</td><td>32-bit Floating Value (IEEE754)(Float CD AB)</td></tr>
+  <tr><td class="c">40641~40648</td><td>0~3 Current Input Value</td><td class="c">R</td><td class="c">R</td><td>32-bit Deg.C Floating Value (IEEE754)(Float CD AB)</td></tr>
+  <tr><td class="c">40673~40680</td><td>0~3 Current Input Value</td><td class="c">R</td><td class="c">R</td><td>32-bit Deg.F Floating Value (IEEE754)(Float CD AB)</td></tr>
+  <tr><td class="c">40705~40712</td><td>0~3 Current Input Value</td><td class="c">R</td><td class="c">R</td><td>32-bit Floating Value (IEEE754) (Float AB CD)</td></tr>
+  <tr><td class="c">40737~40744</td><td>0~3 Current Input Value</td><td class="c">R</td><td class="c">R</td><td>32-bit Deg.C Floating Value (IEEE754) (Float AB CD)</td></tr>
+  <tr><td class="c">40769~40776</td><td>0~3 Current Input Value</td><td class="c">R</td><td class="c">R</td><td>32-bit Deg.F Floating Value (IEEE754) (Float AB CD)</td></tr>
+  <tr><td class="c">40801~40808</td><td>0~3 Current Input Value</td><td class="c">R</td><td class="c">R</td><td>32-bit Floating Value (IEEE754) (Float BA DC)</td></tr>
+  <tr><td class="c">40833~40840</td><td>0~3 Current Input Value</td><td class="c">R</td><td class="c">R</td><td>32-bit Deg.C Floating Value (IEEE754) (Float BA DC)</td></tr>
+  <tr><td class="c">40865~40872</td><td>0~3 Current Input Value</td><td class="c">R</td><td class="c">R</td><td>32-bit Deg.F Floating Value (IEEE754) (Float BA DC)</td></tr>
+  <tr><td class="c">40897~40904</td><td>0~3 Current Input Value</td><td class="c">R</td><td class="c">R</td><td>32-bit Floating Value (IEEE754) (Float DC BA)</td></tr>
+  <tr><td class="c">40929~40936</td><td>0~3 Current Input Value</td><td class="c">R</td><td class="c">R</td><td>32-bit Deg.C Floating Value (IEEE754) (Float DC BA)</td></tr>
+  <tr><td class="c">40961~40968</td><td>0~3 Current Input Value</td><td class="c">R</td><td class="c">R</td><td>32-bit Deg.F Floating Value (IEEE754) (Float DC BA)</td></tr>
+  <tr><td class="c">41281~41408</td><td>0~127 Analog Auxiliary Memory (AM Flag)</td><td class="c">R/W</td><td class="c">R/W</td><td>0~65535</td></tr>
+  </tbody></table>
+  <div class="map-gap"></div>
+  <div class="footer">更多信息请参考 <a href="https://www.yottacontrol.com">www.yottacontrol.com</a></div>
+  <div class="year">© 2026 Yottacontrol</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A-1051 单机说明书</title>
+<style>
+  :root{ --accent:#2aa99e; --tbl-head:#4f81bd; --tbl-label:#dce6f1; --tbl-zebra:#eef3fa; --tbl-line:#9fb6d6; --ink:#1a1a1a; --muted:#555; --highlight:#c00000; }
+  @page{ size:A4 portrait; margin:12mm 12mm 10mm 12mm; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{ font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif; color:var(--ink); background:#e9eaee; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .sheet{ width:186mm; min-height:273mm; margin:10mm auto; background:#fff; box-shadow:0 2px 14px rgba(0,0,0,.18); padding:0; }
+  .sheet + .sheet{ break-before:page; }
+  @media print{ body{ background:#fff; } .sheet{ width:auto; min-height:auto; margin:0; box-shadow:none; } }
+  .cat{ font-size:17pt; font-weight:700; line-height:1.25; }
+  .subcat{ font-size:11pt; color:var(--muted); margin:1mm 0 2.5mm; }
+  .banner{ background:var(--accent); color:#fff; font-size:19pt; font-weight:800; letter-spacing:.5px; text-align:center; padding:2.4mm 0; border-radius:1px; }
+  .body{ display:flex; gap:6mm; margin-top:3mm; }
+  .overview{ flex:1 1 58%; min-width:0; }
+  .media{ flex:0 0 38%; display:flex; flex-direction:column; align-items:center; }
+  .overview h2{ font-size:12pt; font-weight:700; margin:0 0 1.5mm; }
+  .overview ul{ list-style:none; margin:0; padding:0; }
+  .overview li{ font-size:9.3pt; line-height:1.5; }
+  .overview li::before{ content:"\203B"; margin-right:1mm; }
+  .overview li.hl{ color:var(--highlight); font-weight:700; text-decoration:underline; }
+  .overview li .emph{ font-size:1.3em; font-weight:800; letter-spacing:.2px; }
+  .media img{ display:block; width:100%; max-height:108mm; object-fit:contain; border:1px solid #ccc; }
+  .media .cap{ font-size:8.5pt; color:var(--muted); margin-top:1.5mm; text-align:center; }
+  .media .ph{ width:100%; height:95mm; border:1.5px dashed #b9b9b9; background:#f6f7f9; color:#8a8f98; display:flex; align-items:center; justify-content:center; text-align:center; font-size:9pt; padding:4mm; }
+  table.spec{ width:100%; border-collapse:collapse; margin-top:4mm; font-size:8.8pt; line-height:1.35; }
+  table.spec th, table.spec td{ border:1px solid var(--tbl-line); padding:1.5mm 2mm; vertical-align:middle; }
+  table.spec tr.thead th{ background:var(--tbl-head); color:#fff; font-size:11pt; text-align:left; }
+  table.spec td.lbl{ background:var(--tbl-label); font-weight:700; width:34%; white-space:nowrap; }
+  body.twocol table.spec tbody tr:nth-child(even):not(.grp) td:not(.lbl){ background:var(--tbl-zebra); }
+  table.spec tbody tr.grp td{ background:var(--tbl-head); color:#fff; font-weight:700; font-size:9.5pt; letter-spacing:.3px; }
+  body.twocol table.spec td.lbl{ width:16%; white-space:normal; }
+  body.twocol table.spec td{ font-size:8.2pt; }
+  table.spec td.e{ background:#fff !important; }
+  .footer{ text-align:center; color:var(--muted); font-size:8.5pt; margin-top:4mm; }
+  .footer a{ color:var(--muted); text-decoration:none; }
+  .year{ text-align:right; color:var(--muted); font-size:8pt; margin-top:1.5mm; }
+  .map-title{ font-size:16pt; font-weight:800; margin:0 0 1mm; }
+  .map-title .scope{ font-size:9pt; font-weight:400; color:#333; }
+  table.map{ width:100%; border-collapse:collapse; font-size:8pt; line-height:1.3; margin-top:2.5mm; }
+  table.map th, table.map td{ border:1px solid var(--tbl-line); padding:1mm 1.6mm; vertical-align:middle; }
+  table.map caption{ caption-side:top; background:#dbe5f1; font-weight:700; font-size:9.5pt; padding:1.2mm; text-align:center; border:1px solid var(--tbl-line); border-bottom:none; }
+  table.map thead th{ background:var(--tbl-head); color:#fff; text-align:left; }
+  table.map thead{ display:table-header-group; }
+  table.map tr{ break-inside:avoid; }
+  table.map td.c, table.map th.c{ text-align:center; white-space:nowrap; }
+  table.map tbody tr:nth-child(even) td{ background:var(--tbl-zebra); }
+  .map-gap{ height:4mm; }
+  body.compact table.spec{ font-size:7.4pt; margin-top:2.5mm; }
+  body.compact table.spec th, body.compact table.spec td{ padding:0.6mm 2mm; }
+  body.compact table.spec tr.thead th{ font-size:9.5pt; }
+  body.compact table.spec tbody tr.grp td{ font-size:8pt; }
+  body.compact .media img{ max-height:80mm; }
+  body.compact .overview li{ font-size:8.2pt; line-height:1.3; }
+  body.compact .body{ margin-top:2mm; }
+  body.compact .banner{ padding:1.8mm 0; }
+  body.twocol .media img{ max-height:70mm; }
+  body.twocol .footer{ margin-top:2mm; }
+  body.twocol .year{ margin-top:0.4mm; font-size:7.5pt; }
+  body.twocol .media img{ max-height:66mm; }
+  body.twocol table.spec{ margin-top:1.5mm; }
+  body.tightmap table.map{ line-height:1.25; }
+</style>
+</head>
+<body class="">
+
+<div class="sheet">
+  <div class="cat">远程模块</div>
+  <div class="subcat">RS-485 数字远程模块（数字输入 16DI）</div>
+  <div class="banner">A-1051</div>
+  <div class="body">
+    <div class="overview">
+      <h2>● 概观</h2>
+      <ul>
+        <li>可应用于 Yottacontrol 全系列控制器</li>
+        <li>RS-485 通信接口</li>
+        <li>支持 Modbus RTU / ASCII</li>
+        <li>LED 输入输出状态指示灯</li>
+        <li>操作温度：−20~+75°C</li>
+        <li>5000VDC 隔离电压保护</li>
+        <li>双看门狗定时器</li>
+        <li>抗雷击保护</li>
+        <li>抗静电保护</li>
+        <li>低功耗设计</li>
+        <li>操作范围可达 1200 米</li>
+        <li class="hl">免费设置监控软件「<span class="emph">Smart Utility</span> / Yotta Utility」</li>
+      </ul>
+    </div>
+    <div class="media">
+      <img class="photo" src="img/A-1051.png" alt="A-1051 产品照" onerror="this.style.display=&#39;none&#39;;this.nextElementSibling.style.display=&#39;flex&#39;;"><div class="ph" style="display:none">放入产品照即显示<br>img/A-1051.png<br>（A-1051 面板图，PNG）</div>
+      <div class="cap">A-1051　16DI 数字输入模块</div>
+    </div>
+  </div>
+  <table class="spec">
+      <tr class="thead"><th>型号</th><th>A-1051</th></tr>
+      <tbody>
+      <tr><td class="lbl">工作电压</td><td>10~30VDC / 24VAC</td></tr>
+      <tr><td class="lbl">数字输入（隔离）</td><td>16 点；低电位：&lt;1VDC；高电位：&gt;5~30VDC</td></tr>
+      <tr><td class="lbl">通信速率</td><td>1200~115200 bps</td></tr>
+      <tr><td class="lbl">通信接口</td><td>RS-485</td></tr>
+      <tr><td class="lbl">数字输入输出隔离</td><td>有（5000VDC）</td></tr>
+      <tr><td class="lbl">输入切换速度</td><td>10HZ</td></tr>
+      <tr><td class="lbl">操作温度</td><td>−20 to +75 °C</td></tr>
+      <tr><td class="lbl">防护等级</td><td>IP20</td></tr>
+      <tr><td class="lbl">安装方式</td><td>35 mm 导轨 或 墙面安装</td></tr>
+      <tr><td class="lbl">尺寸（W x H x D）</td><td>76.4 × 118.2 × 38.5 mm</td></tr>
+      </tbody>
+  </table>
+  <div class="footer">更多信息请参考 <a href="https://www.yottacontrol.com">www.yottacontrol.com</a></div>
+</div>
+
+<div class="sheet">
+  <div class="map-title">Address Mapping <span class="scope">( A-1057 / 1058 / 1068 / 1069 / 1051 / 1055 / 1055S / 1060 )</span></div>
+  <table class="map">
+  <caption>Supported Modbus Code : 01/02/05/15</caption>
+  <thead><tr><th class="c" style="width:15%">Address 0X</th><th>Item</th><th class="c" style="width:7%">NOR</th><th class="c" style="width:7%">INIT*</th><th style="width:30%">NOTE</th></tr></thead><tbody>
+  <tr><td class="c">00001~00016</td><td>0~15 DI Input Value</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">00017~00032</td><td>0~15 Digital Output Value</td><td class="c">R/W</td><td class="c">R/W</td><td></td></tr>
+  <tr><td class="c">00033~00048</td><td>0~15 Power On Digital Output Value</td><td class="c">R</td><td class="c">R/W</td><td></td></tr>
+  <tr><td class="c">00049~00064</td><td>0~15 Communication Fail Safe Value</td><td class="c">R</td><td class="c">R/W</td><td></td></tr>
+  </tbody></table>
+  <div class="map-gap"></div>
+  <table class="map">
+  <caption>Supported Modbus Code : 03/04/06/16</caption>
+  <thead><tr><th class="c" style="width:15%">Address 4X</th><th>Item</th><th class="c" style="width:7%">NOR</th><th class="c" style="width:7%">INIT*</th><th style="width:30%">NOTE</th></tr></thead><tbody>
+  <tr><td class="c">40065</td><td>Communication Fail Safe Time Setting Value</td><td class="c">R</td><td class="c">R/W</td><td>0~65535: 0.0~6553.5 sec</td></tr>
+  <tr><td class="c">40211</td><td>Module Name 1</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">40212</td><td>Module Name 2</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">40213</td><td>Soft Version 1</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">40214</td><td>Soft Version 2</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">40215</td><td>Communication Safety Enabled</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">40216</td><td>Communication Safety Flag</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">40300</td><td>Module&#x27;s ID in normal mode</td><td class="c">R</td><td class="c">R/W</td><td>1~255</td></tr>
+  <tr><td class="c">40301</td><td>Protocol in normal mode</td><td class="c">R</td><td class="c">R/W</td><td>0 : RTU 1 : ASCII</td></tr>
+  <tr><td class="c">40302</td><td>Baud rate in normal mode</td><td class="c">R</td><td class="c">R/W</td><td>0 : 1200 bps 1 : 2400 bps 2 : 4800 bps 3 : 9600 bps 4 : 14400 bps 5 : 19200 bps 6 : 28800 bps 7 : 38400 bps 8 : 57600 bps 9 : 115200 bps</td></tr>
+  <tr><td class="c">40303</td><td>Parity option in normal mode</td><td class="c">R</td><td class="c">R/W</td><td>0 : None 1 : Odd 2 : Even</td></tr>
+  <tr><td class="c">40304</td><td>Stop bits in normal mode</td><td class="c">R</td><td class="c">R/W</td><td>0 : 1 bit 1 : 2 bit</td></tr>
+  </tbody></table>
+  <div class="map-gap"></div>
+  <div class="footer">更多信息请参考 <a href="https://www.yottacontrol.com">www.yottacontrol.com</a></div>
+  <div class="year">© 2026 Yottacontrol</div>
+</div>
+</body>
+</html>

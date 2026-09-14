@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A-8819 單機說明書</title>
+<style>
+  :root{ --accent:#2aa99e; --tbl-head:#4f81bd; --tbl-label:#dce6f1; --tbl-zebra:#eef3fa; --tbl-line:#9fb6d6; --ink:#1a1a1a; --muted:#555; --highlight:#c00000; }
+  @page{ size:A4 portrait; margin:12mm 12mm 10mm 12mm; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{ font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif; color:var(--ink); background:#e9eaee; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .sheet{ width:186mm; min-height:273mm; margin:10mm auto; background:#fff; box-shadow:0 2px 14px rgba(0,0,0,.18); padding:0; }
+  .sheet + .sheet{ break-before:page; }
+  @media print{ body{ background:#fff; } .sheet{ width:auto; min-height:auto; margin:0; box-shadow:none; } }
+  .cat{ font-size:17pt; font-weight:700; line-height:1.25; }
+  .subcat{ font-size:11pt; color:var(--muted); margin:1mm 0 2.5mm; }
+  .banner{ background:var(--accent); color:#fff; font-size:19pt; font-weight:800; letter-spacing:.5px; text-align:center; padding:2.4mm 0; border-radius:1px; }
+  .body{ display:flex; gap:6mm; margin-top:3mm; }
+  .overview{ flex:1 1 58%; min-width:0; }
+  .media{ flex:0 0 38%; display:flex; flex-direction:column; align-items:center; }
+  .overview h2{ font-size:12pt; font-weight:700; margin:0 0 1.5mm; }
+  .overview ul{ list-style:none; margin:0; padding:0; }
+  .overview li{ font-size:9.3pt; line-height:1.5; }
+  .overview li::before{ content:"\203B"; margin-right:1mm; }
+  .overview li.hl{ color:var(--highlight); font-weight:700; text-decoration:underline; }
+  .overview li .emph{ font-size:1.3em; font-weight:800; letter-spacing:.2px; }
+  .media img{ display:block; width:100%; max-height:108mm; object-fit:contain; border:1px solid #ccc; }
+  .media .cap{ font-size:8.5pt; color:var(--muted); margin-top:1.5mm; text-align:center; }
+  .media .ph{ width:100%; height:95mm; border:1.5px dashed #b9b9b9; background:#f6f7f9; color:#8a8f98; display:flex; align-items:center; justify-content:center; text-align:center; font-size:9pt; padding:4mm; }
+  table.spec{ width:100%; border-collapse:collapse; margin-top:4mm; font-size:8.8pt; line-height:1.35; }
+  table.spec th, table.spec td{ border:1px solid var(--tbl-line); padding:1.5mm 2mm; vertical-align:middle; }
+  table.spec tr.thead th{ background:var(--tbl-head); color:#fff; font-size:11pt; text-align:left; }
+  table.spec td.lbl{ background:var(--tbl-label); font-weight:700; width:34%; white-space:nowrap; }
+  body.twocol table.spec tbody tr:nth-child(even):not(.grp) td:not(.lbl){ background:var(--tbl-zebra); }
+  table.spec tbody tr.grp td{ background:var(--tbl-head); color:#fff; font-weight:700; font-size:9.5pt; letter-spacing:.3px; }
+  body.twocol table.spec td.lbl{ width:16%; white-space:normal; }
+  body.twocol table.spec td{ font-size:8.2pt; }
+  table.spec td.e{ background:#fff !important; }
+  .footer{ text-align:center; color:var(--muted); font-size:8.5pt; margin-top:4mm; }
+  .footer a{ color:var(--muted); text-decoration:none; }
+  .year{ text-align:right; color:var(--muted); font-size:8pt; margin-top:1.5mm; }
+  .map-title{ font-size:16pt; font-weight:800; margin:0 0 1mm; }
+  .map-title .scope{ font-size:9pt; font-weight:400; color:#333; }
+  table.map{ width:100%; border-collapse:collapse; font-size:8pt; line-height:1.3; margin-top:2.5mm; }
+  table.map th, table.map td{ border:1px solid var(--tbl-line); padding:1mm 1.6mm; vertical-align:middle; }
+  table.map caption{ caption-side:top; background:#dbe5f1; font-weight:700; font-size:9.5pt; padding:1.2mm; text-align:center; border:1px solid var(--tbl-line); border-bottom:none; }
+  table.map thead th{ background:var(--tbl-head); color:#fff; text-align:left; }
+  table.map thead{ display:table-header-group; }
+  table.map tr{ break-inside:avoid; }
+  table.map td.c, table.map th.c{ text-align:center; white-space:nowrap; }
+  table.map tbody tr:nth-child(even) td{ background:var(--tbl-zebra); }
+  .map-gap{ height:4mm; }
+  body.compact table.spec{ font-size:7.4pt; margin-top:2.5mm; }
+  body.compact table.spec th, body.compact table.spec td{ padding:0.6mm 2mm; }
+  body.compact table.spec tr.thead th{ font-size:9.5pt; }
+  body.compact table.spec tbody tr.grp td{ font-size:8pt; }
+  body.compact .media img{ max-height:80mm; }
+  body.compact .overview li{ font-size:8.2pt; line-height:1.3; }
+  body.compact .body{ margin-top:2mm; }
+  body.compact .banner{ padding:1.8mm 0; }
+  body.twocol .media img{ max-height:70mm; }
+  body.twocol .footer{ margin-top:2mm; }
+  body.twocol .year{ margin-top:0.4mm; font-size:7.5pt; }
+  body.twocol .media img{ max-height:66mm; }
+  body.twocol table.spec{ margin-top:1.5mm; }
+  body.tightmap table.map{ line-height:1.25; }
+</style>
+</head>
+<body class="compact">
+
+<div class="sheet">
+  <div class="cat">智慧型遠程模組</div>
+  <div class="subcat">智慧型 Ethernet 類比遠程模組（8AI）</div>
+  <div class="banner">A-8819</div>
+  <div class="body">
+    <div class="overview">
+      <h2>● 概觀</h2>
+      <ul>
+        <li>整體功能相容於 A-1819</li>
+        <li class="hl">新介面可編程之監控軟體「<span class="emph">Smart Utility</span>」</li>
+        <li>編程輸入和輸出型態（含數位和類比）</li>
+        <li>編程計時器和計數器功能</li>
+        <li>編程數位邏輯閘判斷功能</li>
+        <li>編程四則運算、上下沿觸發功能</li>
+        <li>編程設定天文時鐘和時間校正功能</li>
+        <li>內建 Modbus 廣播功能</li>
+        <li>簡易圖控編程畫面</li>
+        <li>編程高達 128 個功能方塊設定</li>
+        <li>具離線模擬功能（可判斷編程是否錯誤）</li>
+        <li>多樣編程功能可運用於人機控制整合、節電控制、養殖場、環境監測控制（氣體、溫溼度）</li>
+        <li>雙看門狗定時器、抗靜電、抗雷擊保護</li>
+      </ul>
+    </div>
+    <div class="media">
+      <img class="photo" src="img/A-8819.png" alt="A-8819 產品照" onerror="this.style.display=&#39;none&#39;;this.nextElementSibling.style.display=&#39;flex&#39;;"><div class="ph" style="display:none">放入產品照即顯示<br>img/A-8819.png<br>（A-8819 面板圖，PNG）</div>
+      <div class="cap">A-8819　8AI 智慧型類比模組</div>
+    </div>
+  </div>
+  <table class="spec">
+      <tr class="thead"><th>型號</th><th>A-8819</th></tr>
+      <tbody>
+      <tr><td class="lbl">工作電壓</td><td>10~30VDC / 24VAC</td></tr>
+      <tr><td class="lbl">Ethernet 通訊速率</td><td>10/100Mbps</td></tr>
+      <tr><td class="lbl">數位輸出入隔離</td><td>YES（5000VDC）</td></tr>
+      <tr><td class="lbl">操作溫度</td><td>−20 to +75 °C</td></tr>
+      <tr><td class="lbl">防護等級</td><td>IP20</td></tr>
+      <tr><td class="lbl">安裝方式</td><td>35 mm DIN rail or Flush mounting</td></tr>
+      <tr><td class="lbl">尺寸（W x H x D）</td><td>76.4 × 118.2 × 38.5 mm</td></tr>
+      <tr><td class="lbl">類比輸入通道數</td><td>8（16-bit）</td></tr>
+      <tr><td class="lbl">類比輸入型態</td><td>0/4~20mA, J, K, T, E, R, S, B, Thermistor（−270 ~ +1800°C）, 0~15.625mV 至 0~2000mV（8 檔可選）</td></tr>
+      <tr><td class="lbl">類比輸入阻抗</td><td>Current：100 Ω；Voltage：10 MΩ</td></tr>
+      <tr><td class="lbl">類比輸入有效精度</td><td>±0.1%</td></tr>
+      <tr><td class="lbl">通訊介面</td><td>USB + Ethernet</td></tr>
+      <tr><td class="lbl">通道獨立設定</td><td>YES</td></tr>
+      <tr><td class="lbl">取樣率</td><td>AI：10 sample/second（total）</td></tr>
+      <tr><td class="lbl">CMR @ 50/60 Hz</td><td>120 dB</td></tr>
+      <tr><td class="lbl">Span Drift</td><td>±50 ppm/°C</td></tr>
+      <tr><td class="lbl">Zero Drift</td><td>±18 μV/°C</td></tr>
+      <tr><td class="lbl">溫度量測範圍</td><td>J：−210~760°C；K：−270~1,370°C；T：−270~400°C；E：−270~1,000°C；R：0~1,750°C；S：0~1,750°C；B：0~1,800°C；Thermistor 10K/6.8K/4.7K/3.3K/3K/2.7K/2.252K/2.1K/2K/1.5K/1K</td></tr>
+      </tbody>
+  </table>
+  <div class="footer">更多資訊請參考 <a href="https://www.yottacontrol.com">www.yottacontrol.com</a></div>
+</div>
+
+<div class="sheet">
+  <div class="map-title">Address Mapping <span class="scope">( A-8819 )</span></div>
+  <table class="map">
+  <caption>Supported Modbus Code : 01/02/05/15</caption>
+  <thead><tr><th class="c" style="width:15%">Address 0X</th><th>Item</th><th class="c" style="width:7%">NOR</th><th class="c" style="width:7%">INIT*</th><th style="width:30%">NOTE</th></tr></thead><tbody>
+  <tr><td class="c">00001~00016</td><td>0 ~ 15 DI Input Signal</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">00017~00032</td><td>0 ~ 15 DO Output Value</td><td class="c">R/W</td><td class="c">R/W</td><td></td></tr>
+  <tr><td class="c">00033~00048</td><td>0 ~ 15 Power On Digital Output Value</td><td class="c">R</td><td class="c">R/W</td><td></td></tr>
+  <tr><td class="c">00049~00064</td><td>0 ~ 15 Communication Fail Safe Value</td><td class="c">R</td><td class="c">R/W</td><td></td></tr>
+  <tr><td class="c">00065~00080</td><td>0 ~ 15 Burn-out Signal</td><td class="c">R</td><td class="c">R</td><td>1:Burn-out (4~20mA only):</td></tr>
+  <tr><td class="c">00129~01152</td><td>0 ~ 1023 M_Flag</td><td class="c">R/W</td><td class="c">R/W</td><td></td></tr>
+  <tr><td class="c">01153~01280</td><td>0 ~ 127 SM_Flag</td><td class="c">R/W</td><td class="c">R/W</td><td></td></tr>
+  <tr><td class="c">01281~01296</td><td>0 ~ 15 DI Force On</td><td class="c">R/W</td><td class="c">R/W</td><td></td></tr>
+  <tr><td class="c">01297~01312</td><td>0 ~ 15 DI Force Off</td><td class="c">R/W</td><td class="c">R/W</td><td></td></tr>
+  <tr><td class="c">01313~01440</td><td>0 ~ 127 Logic Gate Output Value</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">01441~01456</td><td>0 ~ 15 Counter Output Value</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">01457~01472</td><td>0 ~ 15 Timer Output Value</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">01473~01480</td><td>0 ~ 7 Weekly Timer Value</td><td class="c">R/W</td><td class="c">R/W</td><td></td></tr>
+  </tbody></table>
+  <div class="map-gap"></div>
+  <table class="map">
+  <caption>Supported Modbus Code : 03/04/06/16</caption>
+  <thead><tr><th class="c" style="width:15%">Address 4X</th><th>Item</th><th class="c" style="width:7%">NOR</th><th class="c" style="width:7%">INIT*</th><th style="width:30%">NOTE</th></tr></thead><tbody>
+  <tr><td class="c">40001~40016</td><td>0~15 Analog Input Value</td><td class="c">R</td><td class="c">R</td><td>0~20000:0~20mA/4~20mA/所選電壓區間 ;  0~20700:-270~+1800°C</td></tr>
+  <tr><td class="c">40065~40080</td><td>0~15 Analog Input Type</td><td class="c">R</td><td class="c">R/W</td><td>0: 4~20mA 1: 0~20mA 2: J(-210~760°C) 3: K(-270~1,370°C)　4: T(-270~400°C) 5: E(-270~1,000°C) 6: R(0~1,750°C)　7: S(0~1,750°C) 8: B(0~1,800°C)　9: 10K-2 Thermistor(0~+100°C) 10: 10K-3 Thermistor(0~+100°C)　11: 6.8K Thermistor(-10~+100°C)12: 4.7K Thermistor(-10~+100°C)　13: 3.3K Thermistor(-20~+100°C) 14: 3K Thermistor(-20~+100°C)　15: 2.7K Thermistor(-20~+100°C) 16: 2.252K Thermistor(-20~+100°C)　17: 2.1K Thermistor(-30~+100°C) 18: 2K Thermistor(-30~+100°C)　19: 1.5K Thermistor(-40~+100°C) 20: 1K Thermistor(-40~+100°C)　21: 0 ~ 2000mV      22: 0~ 1000mV　23: 0 ~ 500mV        24: 0 ~ 250mV　25: 0 ~ 125mV        26: 0 ~ 62.5mV　27: 0 ~ 31.25mV      28: 0 ~ 15.625mV</td></tr>
+  <tr><td class="c">40097~40112</td><td>0~15 Analog Input Value (integers/Deg.C)</td><td class="c">R</td><td class="c">R</td><td>4/0~20:4/0~20mA       /      -270~+1800:-270~+1800°C    /    0~2000mV</td></tr>
+  <tr><td class="c">40113~40128</td><td>0~15 Analog Input Value (integers/Deg.F)</td><td class="c">R</td><td class="c">R</td><td>4/0~20:4/0~20mA       /      -168~+3272:-168~+3272°F    /    0~2000mV</td></tr>
+  <tr><td class="c">40129~40144</td><td>0~15 Analog Input Value (one decimal/Deg.C)</td><td class="c">R</td><td class="c">R</td><td>40/0~200:4.0/0~20.0mA       /      -2700~+18000:-270.0~+1800.0°C       /    0~2000.0mV</td></tr>
+  <tr><td class="c">40145~40160</td><td>0~15 Analog Input Value (one decimal/Deg.F)</td><td class="c">R</td><td class="c">R</td><td>40/0~200:4.0/0~20.0mA       /      -1680~+32720:-168.0~+3272.0°F       /    0~2000.0mV</td></tr>
+  <tr><td class="c">40161~40176</td><td>0~15 Analog Input Value (% of FSR)</td><td class="c">R</td><td class="c">R</td><td>0 ~ 10000 → 0.00 ~ 100.00% of FSR</td></tr>
+  <tr><td class="c">40177</td><td>Communication Fail Safe Time Setting Value</td><td class="c">R</td><td class="c">R/W</td><td>0~65535 → 0.0~6553.5 sec</td></tr>
+  <tr><td class="c">40178</td><td>ALL DI Value</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">40181</td><td>Calibration Interval</td><td class="c">R</td><td class="c">R/W</td><td>校正間隔 (天)</td></tr>
+  <tr><td class="c">40182</td><td>Calibration Seconds</td><td class="c">R</td><td class="c">R/W</td><td>補正秒數 (秒)</td></tr>
+  <tr><td class="c">40183</td><td>RTC_Week</td><td class="c">R/W</td><td class="c">R/W</td><td>0~6 (週日~週六)</td></tr>
+  <tr><td class="c">40184</td><td>RTC_Year</td><td class="c">R/W</td><td class="c">R/W</td><td>2000 ~ 2099</td></tr>
+  <tr><td class="c">40185</td><td>RTC_Month</td><td class="c">R/W</td><td class="c">R/W</td><td>1~12</td></tr>
+  <tr><td class="c">40186</td><td>RTC_Date</td><td class="c">R/W</td><td class="c">R/W</td><td>1~31</td></tr>
+  <tr><td class="c">40187</td><td>RTC_Hour</td><td class="c">R/W</td><td class="c">R/W</td><td>0~23</td></tr>
+  <tr><td class="c">40188</td><td>RTC_Min</td><td class="c">R/W</td><td class="c">R/W</td><td>0~59</td></tr>
+  <tr><td class="c">40189</td><td>RTC_Sec</td><td class="c">R/W</td><td class="c">R/W</td><td>0~59</td></tr>
+  <tr><td class="c">40190</td><td>Software Watch Dog</td><td class="c">R/W</td><td class="c">R/W</td><td>0xA55A = Enable this Watch Dog, Reset Module</td></tr>
+  <tr><td class="c">40193</td><td>Logic Program Stop Control</td><td class="c">R/W</td><td class="c">R/W</td><td>0 = non-Stop，1 = Stop</td></tr>
+  <tr><td class="c">40211</td><td>Module Name1</td><td class="c">R</td><td class="c">R/W</td><td></td></tr>
+  <tr><td class="c">40212</td><td>Module Name2</td><td class="c">R</td><td class="c">R/W</td><td></td></tr>
+  <tr><td class="c">40213</td><td>Soft Version1</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">40214</td><td>Soft Version2</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">40215</td><td>No.1 Mac Serial Number</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">40216</td><td>No.2 Mac Serial Number</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">40217</td><td>No.3 Mac Serial Number</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">40218</td><td>No.4 Mac Serial Number</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">40219</td><td>No.5 Mac Serial Number</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">40220</td><td>No.6 Mac Serial Number</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">40222</td><td>CJC Value</td><td class="c">R</td><td class="c">R</td><td></td></tr>
+  <tr><td class="c">40245 ~ 40248</td><td>Password for Normal Mode Setup</td><td class="c">R/W</td><td class="c">R/W</td><td>8 byte password to check</td></tr>
+  <tr><td class="c">40257 ~ 40288</td><td>Module Remark</td><td class="c">R</td><td class="c">R/W</td><td>(64 byte) Remarks on the function of the module</td></tr>
+  <tr><td class="c">40370</td><td>Longitude (經度)</td><td class="c">R</td><td class="c">R/W</td><td>0 = East longitude(東經) ; 1 = West longitude(西經)</td></tr>
+  <tr><td class="c">40371</td><td>Degree of longitude</td><td class="c">R</td><td class="c">R/W</td><td>度 (經度)</td></tr>
+  <tr><td class="c">40372</td><td>arcmin of longitude</td><td class="c">R</td><td class="c">R/W</td><td>分 (經度)</td></tr>
+  <tr><td class="c">40373</td><td>arcsecond of longitude</td><td class="c">R</td><td class="c">R/W</td><td>秒 (經度)</td></tr>
+  <tr><td class="c">40374</td><td>Latitude  (緯度)</td><td class="c">R</td><td class="c">R/W</td><td>0 = North latitide(北緯) ; 1 = South latitude(南緯)</td></tr>
+  <tr><td class="c">40375</td><td>Degree of latitude</td><td class="c">R</td><td class="c">R/W</td><td>度 (緯度)</td></tr>
+  <tr><td class="c">40376</td><td>arcmin of latitude</td><td class="c">R</td><td class="c">R/W</td><td>分 (緯度)</td></tr>
+  <tr><td class="c">40377</td><td>arcsecond of latitude</td><td class="c">R</td><td class="c">R/W</td><td>秒 (緯度)</td></tr>
+  <tr><td class="c">40378</td><td>TimeZoneDir</td><td class="c">R</td><td class="c">R/W</td><td>時區(正負)  0 = + ; 1 = -</td></tr>
+  <tr><td class="c">40379</td><td>TimeZoneValue</td><td class="c">R</td><td class="c">R/W</td><td>時區(小時)</td></tr>
+  <tr><td class="c">40380</td><td>sunrise times (hour)</td><td class="c">R</td><td class="c">R</td><td>日出時間(時)</td></tr>
+  <tr><td class="c">40381</td><td>sunrise times (min)</td><td class="c">R</td><td class="c">R</td><td>日出時間(分)</td></tr>
+  <tr><td class="c">40382</td><td>sunset times (hour)</td><td class="c">R</td><td class="c">R</td><td>日落時間(時)</td></tr>
+  <tr><td class="c">40383</td><td>sunset times (min)</td><td class="c">R</td><td class="c">R</td><td>日落時間(分)</td></tr>
+  <tr><td class="c">40403 ~ 40434</td><td>Ethernet SSID</td><td class="c">R</td><td class="c">R/W</td><td>Default：88x-Series</td></tr>
+  <tr><td class="c">40435 ~ 40498</td><td>Ethernet Password</td><td class="c">R</td><td class="c">R/W</td><td>Default：88888888</td></tr>
+  <tr><td class="c">40500 ~ 40503</td><td>Ethernet IP</td><td class="c">R</td><td class="c">R/W</td><td>IP：x.x.x.x   Default：192.168.1.1</td></tr>
+  <tr><td class="c">40504 ~ 40507</td><td>Ethernet MASK</td><td class="c">R</td><td class="c">R/W</td><td>MASK：x.x.x.x   Default：255.255.255.0</td></tr>
+  <tr><td class="c">40508 ~ 40511</td><td>Ethernet GATEWAY</td><td class="c">R</td><td class="c">R/W</td><td>GATEWAY：x.x.x.x  Default：192.168.1.1</td></tr>
+  <tr><td class="c">40512</td><td>Ethernet Modbus ID</td><td class="c">R</td><td class="c">R/W</td><td>INIT：0  / NOR：1~255</td></tr>
+  <tr><td class="c">40513</td><td>Ethernet LOCAL PORT</td><td class="c">R</td><td class="c">R/W</td><td>1~65535 Default：502</td></tr>
+  <tr><td class="c">40514</td><td>Ethernet REMOTE PORT</td><td class="c">R</td><td class="c">R/W</td><td>1~65535 Default：2000</td></tr>
+  <tr><td class="c">40515</td><td>Ethernet DHCP Enable</td><td class="c">R</td><td class="c">R/W</td><td>Enable ：0  /  Disable：1</td></tr>
+  <tr><td class="c">40516</td><td>Ethernet PROTOCAL</td><td class="c">R</td><td class="c">R</td><td>Modbus TCP：0 (default)</td></tr>
+  <tr><td class="c">40518 ~ 40523</td><td>Ethernet MAC ADDRESS</td><td class="c">R</td><td class="c">R</td><td>EX：00-05-5D-E8-0F-A3</td></tr>
+  <tr><td class="c">40524</td><td>Ethernet Auto Reconnect</td><td class="c">R</td><td class="c">R/W</td><td>3000 ~ 60000 → 30 ~ 600 (sec)</td></tr>
+  <tr><td class="c">40529 ~ 40544</td><td>0 ~ 15 Counter Setting Value</td><td class="c">R</td><td class="c">R/W</td><td>0 ~ 15 Counter Setting value (value: 0~65535)</td></tr>
+  <tr><td class="c">40545 ~ 40560</td><td>0 ~ 15 Timer Setting Value</td><td class="c">R</td><td class="c">R/W</td><td>0 ~ 15 Timer Setting value (value: 0~65535)</td></tr>
+  <tr><td class="c">40561 ~ 40576</td><td>0 ~ 15 Counter Current Value</td><td class="c">R/W</td><td class="c">R/W</td><td>0 ~ 15 Counter now value (value: 0~65535)</td></tr>
+  <tr><td class="c">40577 ~ 40592</td><td>0 ~ 15 Timer Current Value</td><td class="c">R/W</td><td class="c">R/W</td><td>0 ~ 15 Timer now value (value: 0~65535)</td></tr>
+  <tr><td class="c">40609~40640</td><td>0 ~ 15 Analog Input Value (AD / Float CD AB)</td><td class="c">R</td><td class="c">R</td><td>32-bit Floating Value (IEEE754)(Float CD AB)</td></tr>
+  <tr><td class="c">40641~40672</td><td>0 ~ 15 Analog Input Value (Deg.C / Float CD AB)</td><td class="c">R</td><td class="c">R</td><td>32-bit Deg.C Floating Value (IEEE754)(Float CD AB)</td></tr>
+  <tr><td class="c">40673~40704</td><td>0 ~ 15 Analog Input Value (Deg.F / Float CD AB)</td><td class="c">R</td><td class="c">R</td><td>32-bit Deg.F Floating Value (IEEE754)(Float CD AB)</td></tr>
+  <tr><td class="c">40705~40736</td><td>0 ~ 15 Analog Input Value (AD / Float AB CD)</td><td class="c">R</td><td class="c">R</td><td>32-bit Floating Value (IEEE754) (Float AB CD)</td></tr>
+  <tr><td class="c">40737~40768</td><td>0 ~ 15 Analog Input Value (Deg.C / Float AB CD)</td><td class="c">R</td><td class="c">R</td><td>32-bit Deg.C Floating Value (IEEE754) (Float AB CD)</td></tr>
+  <tr><td class="c">40769~40800</td><td>0 ~ 15 Analog Input Value (Deg.F / Float AB CD)</td><td class="c">R</td><td class="c">R</td><td>32-bit Deg.F Floating Value (IEEE754) (Float AB CD)</td></tr>
+  <tr><td class="c">40801~40832</td><td>0 ~ 15 Analog Input Value (AD / Float BA DC)</td><td class="c">R</td><td class="c">R</td><td>32-bit Floating Value (IEEE754) (Float BA DC)</td></tr>
+  <tr><td class="c">40833~40864</td><td>0 ~ 15 Analog Input Value (Deg.C / Float BA DC)</td><td class="c">R</td><td class="c">R</td><td>32-bit Deg.C Floating Value (IEEE754) (Float BA DC)</td></tr>
+  <tr><td class="c">40865~40896</td><td>0 ~ 15 Analog Input Value (Deg.F / Float BA DC)</td><td class="c">R</td><td class="c">R</td><td>32-bit Deg.F Floating Value (IEEE754) (Float BA DC)</td></tr>
+  <tr><td class="c">40897~40928</td><td>0 ~ 15 Analog Input Value (AD / Float DC BA)</td><td class="c">R</td><td class="c">R</td><td>32-bit Floating Value (IEEE754) (Float DC BA)</td></tr>
+  <tr><td class="c">40929~40960</td><td>0 ~ 15 Analog Input Value (Deg.C / Float DC BA)</td><td class="c">R</td><td class="c">R</td><td>32-bit Deg.C Floating Value (IEEE754) (Float DC BA)</td></tr>
+  <tr><td class="c">40961~40992</td><td>0 ~ 15 Analog Input Value (Deg.F / Float DC BA)</td><td class="c">R</td><td class="c">R</td><td>32-bit Deg.F Floating Value (IEEE754) (Float DC BA)</td></tr>
+  <tr><td class="c">41281 ~ 41536</td><td>0 ~ 255 AM Value</td><td class="c">R/W</td><td class="c">R/W</td><td>0 ~ 255 Auxiliary Memory</td></tr>
+  <tr><td class="c">41537 ~ 41792</td><td>0 ~ 127 Float AM Value</td><td class="c">R/W</td><td class="c">R/W</td><td>0 ~ 127 Float Auxiliary Memory (Float CD AB)</td></tr>
+  <tr><td class="c">41793 ~ 41824</td><td>0 ~ 15 Analog Input Conversion Value</td><td class="c">R</td><td class="c">R</td><td>0 ~ 15 Float Analog Input Conversion Value (Float CD AB)</td></tr>
+  </tbody></table>
+  <div class="map-gap"></div>
+  <div class="footer">更多資訊請參考 <a href="https://www.yottacontrol.com">www.yottacontrol.com</a></div>
+  <div class="year">© 2026 Yottacontrol</div>
+</div>
+</body>
+</html>

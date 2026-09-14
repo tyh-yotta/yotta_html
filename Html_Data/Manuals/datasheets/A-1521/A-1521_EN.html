@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A-1521 Datasheet</title>
+<style>
+  :root{ --accent:#2aa99e; --tbl-head:#4f81bd; --tbl-label:#dce6f1; --tbl-zebra:#eef3fa; --tbl-line:#9fb6d6; --ink:#1a1a1a; --muted:#555; --highlight:#c00000; }
+  @page{ size:A4 portrait; margin:12mm 12mm 10mm 12mm; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{ font-family:'Segoe UI','Noto Sans','Helvetica Neue',Arial,sans-serif; color:var(--ink); background:#e9eaee; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .sheet{ width:186mm; min-height:273mm; margin:10mm auto; background:#fff; box-shadow:0 2px 14px rgba(0,0,0,.18); padding:0; }
+  .sheet + .sheet{ break-before:page; }
+  @media print{
+    body{ background:#fff; }
+    .sheet{ width:auto; min-height:auto; margin:0; box-shadow:none; }
+    /* 單頁：撐滿一頁高度，讓頁尾沉到頁面最底部 */
+    .sheet{ min-height:273mm; display:flex; flex-direction:column; }
+    .sheet .push{ margin-top:auto; height:0; }
+  }
+  .cat{ font-size:17pt; font-weight:700; line-height:1.25; }
+  .subcat{ font-size:11pt; color:var(--muted); margin:1mm 0 2.5mm; }
+  .banner{ background:var(--accent); color:#fff; font-size:19pt; font-weight:800; letter-spacing:.5px; text-align:center; padding:2.4mm 0; border-radius:1px; }
+  .body{ display:flex; gap:6mm; margin-top:3mm; }
+  .overview{ flex:1 1 58%; min-width:0; }
+  .media{ flex:0 0 38%; display:flex; flex-direction:column; align-items:center; }
+  .overview h2{ font-size:12pt; font-weight:700; margin:0 0 1.5mm; }
+  .overview ul{ list-style:none; margin:0; padding:0; }
+  .overview li{ font-size:9.3pt; line-height:1.5; }
+  .overview li::before{ content:"\203B"; margin-right:1mm; }
+  .overview li.hl{ color:var(--highlight); font-weight:700; text-decoration:underline; }
+  .overview li .emph{ font-size:1.3em; font-weight:800; letter-spacing:.2px; }
+  .media img{ display:block; width:100%; max-height:108mm; object-fit:contain; border:1px solid #ccc; }
+  .media .cap{ font-size:8.5pt; color:var(--muted); margin-top:1.5mm; text-align:center; }
+  .media .ph{ width:100%; height:95mm; border:1.5px dashed #b9b9b9; background:#f6f7f9; color:#8a8f98; display:flex; align-items:center; justify-content:center; text-align:center; font-size:9pt; padding:4mm; }
+  table.spec{ width:100%; border-collapse:collapse; margin-top:4mm; font-size:8.8pt; line-height:1.35; }
+  table.spec th, table.spec td{ border:1px solid var(--tbl-line); padding:1.5mm 2mm; vertical-align:middle; }
+  table.spec tr.thead th{ background:var(--tbl-head); color:#fff; font-size:11pt; text-align:left; }
+  table.spec td.lbl{ background:var(--tbl-label); font-weight:700; width:34%; white-space:nowrap; }
+  .footer{ text-align:center; color:var(--muted); font-size:8.5pt; margin-top:4mm; }
+  .footer a{ color:var(--muted); text-decoration:none; }
+  .year{ text-align:right; color:var(--muted); font-size:8pt; margin-top:1.5mm; }
+  table.map{ width:100%; border-collapse:collapse; font-size:8pt; line-height:1.3; margin-top:3.5mm; }
+  table.map th, table.map td{ border:1px solid var(--tbl-line); padding:1mm 1.6mm; vertical-align:middle; }
+  table.map caption{ caption-side:top; background:#dbe5f1; font-weight:700; font-size:9.5pt; padding:1.2mm; text-align:center; border:1px solid var(--tbl-line); border-bottom:none; }
+  table.map thead th{ background:var(--tbl-head); color:#fff; text-align:left; }
+  table.map td.c, table.map th.c{ text-align:center; white-space:nowrap; }
+  table.map tbody tr:nth-child(even) td{ background:var(--tbl-zebra); }
+  body.compact table.spec{ font-size:7.4pt; margin-top:2.5mm; }
+  body.compact table.spec th, body.compact table.spec td{ padding:0.6mm 2mm; }
+  body.compact table.spec tr.thead th{ font-size:9.5pt; }
+  body.compact .media img{ max-height:80mm; }
+  body.compact .overview li{ font-size:8.2pt; line-height:1.3; }
+  body.compact .body{ margin-top:2mm; }
+  body.compact .banner{ padding:1.8mm 0; }
+  body.compact table.map{ font-size:7.4pt; margin-top:3mm; }
+  body.compact table.map th, body.compact table.map td{ padding:0.6mm 1.6mm; }
+  .termwrap{ margin-top:3.5mm; }
+  .termcap{ background:#dbe5f1; font-weight:700; font-size:9.5pt; padding:1.2mm; text-align:center; border:1px solid var(--tbl-line); border-bottom:none; }
+  .termrow{ display:flex; gap:4mm; }
+  .termrow > table.map{ margin-top:0; flex:1 1 50%; }
+  body.compact .termwrap{ margin-top:3mm; }
+  body.compact .termcap{ font-size:8.5pt; padding:0.9mm; }
+</style>
+</head>
+<body class="compact">
+
+<div class="sheet">
+  <div class="cat">Converter</div>
+  <div class="subcat">Isolated RS-232 to RS-485 / RS-422 / RS-232 Converter</div>
+  <div class="banner">A-1521</div>
+  <div class="body">
+    <div class="overview">
+      <h2>● Overview</h2>
+      <ul>
+        <li>RS-232 to RS-485 / RS-422 / RS-232 three-in-one interface conversion</li>
+        <li class="hl"><span class="emph">Auto-Tuner</span> baud rate detection, 300~115200 bps — no DIP switch setting required</li>
+        <li>Variable data format supported</li>
+        <li>Power input +10~+30VDC</li>
+        <li>Terminal block provides RS-485, RS-422 and RS-232 signals together</li>
+        <li>3000VDC isolation protection</li>
+        <li>ESD (anti-static) protection</li>
+        <li>Transfer distance: up to 1,200 m at 9.6 kbps ; up to 400 m at 115.2 kbps</li>
+        <li>Up to 256 devices without a repeater</li>
+        <li>Pluggable 13-pin terminal block for easy wiring and maintenance</li>
+        <li>35 mm DIN rail or wall mounting</li>
+        <li>Operating temperature: −20~+75℃ ; storage temperature: −25~+80℃</li>
+      </ul>
+    </div>
+    <div class="media">
+      <img class="photo" src="img/A-1521.png" alt="A-1521 product photo" onerror="this.style.display=&#39;none&#39;;this.nextElementSibling.style.display=&#39;flex&#39;;"><div class="ph" style="display:none">Product photo appears here<br>img/A-1521.png<br>(A-1521 panel view, PNG)</div>
+      <div class="cap">A-1521 RS-232 to RS-485/422/232 Converter</div>
+    </div>
+  </div>
+  <table class="spec">
+      <tr class="thead"><th>Model</th><th>A-1521</th></tr>
+      <tbody>
+      <tr><td class="lbl">Interface Conversion</td><td>RS-232 TO RS-485 / RS-422 / RS-232</td></tr>
+      <tr><td class="lbl">Baud Rate</td><td>Auto Tuner baud rate, 300~115200 bps</td></tr>
+      <tr><td class="lbl">Transfer Distance</td><td>Up to 1,200 m at 9.6 kbps ; up to 400 m at 115.2 kbps</td></tr>
+      <tr><td class="lbl">Max. Devices Supported</td><td>Up to 256 devices (without repeater)</td></tr>
+      <tr><td class="lbl">Isolation Protection</td><td>3000VDC</td></tr>
+      <tr><td class="lbl">ESD Protection</td><td>Yes</td></tr>
+      <tr><td class="lbl">Power Input</td><td>10~30VDC</td></tr>
+      <tr><td class="lbl">Power Consumption</td><td>Approx. 24V / 0.5 W</td></tr>
+      <tr><td class="lbl">OS Driver</td><td>No driver installation required</td></tr>
+      <tr><td class="lbl">Connection</td><td>DB9 (female, RS-232); pluggable 13-pin terminal block (RS-422 / 485 / 232)</td></tr>
+      <tr><td class="lbl">Operating Temperature</td><td>−20 to +75 °C</td></tr>
+      <tr><td class="lbl">Storage Temperature</td><td>−25 to +80 °C</td></tr>
+      <tr><td class="lbl">Mounting</td><td>35 mm DIN rail or wall mounting</td></tr>
+      <tr><td class="lbl">Dimensions (W x H x D)</td><td>76.4 × 118.2 × 38.5 mm</td></tr>
+      </tbody>
+  </table>
+  <div class="termwrap">
+  <div class="termcap">Terminal Assignment (A-1521)</div>
+  <div class="termrow">
+    <table class="map">
+  <thead><tr><th class="c" style="width:22%">Terminal No.</th><th style="width:40%">Signal</th><th>Interface</th></tr></thead><tbody>
+  <tr><td class="c">1</td><td>DATA+</td><td>RS-485</td></tr>
+  <tr><td class="c">2</td><td>DATA−</td><td>RS-485</td></tr>
+  <tr><td class="c">3</td><td>TX+</td><td>RS-422 / RS-485</td></tr>
+  <tr><td class="c">4</td><td>TX−</td><td>RS-422 / RS-485</td></tr>
+  <tr><td class="c">5</td><td>RX+/D2+</td><td>RS-422 / RS-485</td></tr>
+  <tr><td class="c">6</td><td>RX−/D2−</td><td>RS-422 / RS-485</td></tr>
+    </tbody></table>
+    <table class="map">
+  <thead><tr><th class="c" style="width:22%">Terminal No.</th><th style="width:40%">Signal</th><th>Interface</th></tr></thead><tbody>
+  <tr><td class="c">7</td><td>TXD</td><td>RS-232</td></tr>
+  <tr><td class="c">8</td><td>RXD</td><td>RS-232</td></tr>
+  <tr><td class="c">9</td><td>(B)GND</td><td>RS-232</td></tr>
+  <tr><td class="c">10</td><td>(B)GND</td><td>RS-232</td></tr>
+  <tr><td class="c">11</td><td>NC</td><td>—</td></tr>
+  <tr><td class="c">12</td><td>(R)+VS</td><td>Power</td></tr>
+  <tr><td class="c">13</td><td>(B)GND</td><td>Power</td></tr>
+    </tbody></table>
+  </div>
+  </div>
+  <div class="push"></div>
+  <div class="footer">For more information, please visit <a href="https://www.yottacontrol.com">www.yottacontrol.com</a></div>
+  <div class="year">&copy; 2026 Yottacontrol</div>
+</div>
+</body>
+</html>

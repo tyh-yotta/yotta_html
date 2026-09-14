@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title.a18x">A-18x 系列(乙太網路) | Yottacontrol</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Material Icons -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0" />
+    <link rel="stylesheet" href="../Html_Data/css/index.css?v=12">
+</head>
+<body>
+
+    <!-- Top Announcement Banner -->
+    <div id="topBanner" class="top-banner"></div>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo-link">
+                <img src="../Html_Data/assets/logo.png" alt="Yotta Logo" class="logo">
+            </a>
+            
+            <nav class="nav-links" id="mainNavLinks">
+                <!-- JS renderMainMenu() 將在此處動態生成選單 -->
+            </nav>
+
+            <div class="nav-actions">
+                <div class="search-box">
+                    <span class="material-symbols-outlined">search</span>
+                    <input type="text" data-i18n-placeholder="search.placeholder" placeholder="搜尋產品...">
+                </div>
+                <button class="lang-toggle" onclick="toggleLanguage()">EN</button>
+                <button class="mobile-menu-btn">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header / Breadcrumb -->
+    <div class="page-header">
+        <div class="container">
+            <h1 data-i18n="index.hero_title_a18x">A-18x 系列(乙太網路)</h1>
+            <div class="breadcrumb">
+                <a href="../index.html" data-i18n="nav.home">首頁</a>
+                <span class="material-symbols-outlined separator">chevron_right</span>
+                <a href="products_a80x.html" data-i18n="nav.products">產品介紹</a>
+                <span class="material-symbols-outlined separator">chevron_right</span>
+                <a href="products_a80x.html" data-i18n="sidebar.io_modules">I/O 模組</a>
+                <span class="material-symbols-outlined separator">chevron_right</span>
+                <span class="current" data-i18n="index.hero_title_a18x">A-18x 系列(乙太網路)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Layout -->
+    <main class="main-layout container">
+        
+        <!-- Sidebar Menu -->
+        <aside class="sidebar">
+            <ul class="sidebar-menu" id="categoryMenu">
+                <!-- JS renderSidebar() 將在此處動態生成側邊欄 -->
+            </ul>
+        </aside>
+
+        <!-- Product Grid Content -->
+        <section class="content-area">
+            <div class="product-intro">
+                <h2 data-i18n="index.intro_title_a18x">Ethernet 乙太網路遠程 I/O 模組</h2>
+                <p data-i18n="index.intro_desc_a18x">A-18x 系列內建 Ethernet (10/100 Mbps) 與 USB 介面，Ethernet 支援 8 個獨立端口同時通訊，可用手機、平板遠程監控並提供網頁介面直接監控與控制，支援 Modbus TCP/IP 與 Modbus RTU、靈活的自定義 Modbus 位址，類比輸入 16 位元 / 輸出 12 位元，支援 0/4~20mA、0~10V、PT-100 / PT-1000 與 J,K,T,E,R,S,B 熱電偶並具斷線偵測，內建馬達驅動器可直接連接步進馬達，免費設定監控軟體 Yotta Utility。</p>
+            </div>
+            
+            <h3 class="section-title" data-i18n="index.spec_title">規格總覽</h3>
+            <div class="table-responsive">
+                <table class="spec-table has-ds">
+                    <thead>
+                        <tr>
+                            <th data-i18n="table.model">型號</th>
+                            <th data-i18n="table.di">數位輸入 (DI)</th>
+                            <th data-i18n="table.do">數位輸出 (DO)</th>
+                            <th data-i18n="table.ai">類比輸入 (AI)</th>
+                            <th data-i18n="table.ao">類比輸出 (AO)</th>
+                            <th data-i18n="table.comm">通訊介面</th>
+                            <th data-i18n="table.datasheet">規格書 (PDF)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="specTableBody" data-series="A-18x" data-sort="model">
+                        <!-- JS renderIndexContent() 將在此動態生成規格表 -->
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="section-title" data-i18n="index.model_list">型號列表</h3>
+            <div class="model-grid" id="modelGrid" data-series="A-18x" data-sort="model">
+                <!-- JS renderIndexContent() 將在此動態生成卡片 -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <img src="../Html_Data/assets/logo.png" alt="Yotta Logo" class="footer-logo">
+                    <p class="footer-about" data-i18n="footer.about">
+                        Yottacontrol 致力於提供高品質的自動化控制產品，包含控制器、I/O模組及工業電腦，協助企業實現工業 4.0 的智慧工廠願景。
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footer.links">快速連結</h4>
+                    <ul id="footerNavLinks">
+                        <!-- JS renderMainMenu() 將在此處動態生成選單 -->
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footer.contact">聯絡資訊</h4>
+                    <ul class="contact-info">
+                        <li>
+                            <span class="material-symbols-outlined">location_on</span>
+                            <span>(80673) 高雄市前鎮區新衙路286號-3號8F-1</span>
+                        </li>
+                        <li>
+                            <span class="material-symbols-outlined">call</span>
+                            <span>+886-7-821-6370</span>
+                        </li>
+                        <li>
+                            <span class="material-symbols-outlined">fax</span>
+                            <span>+886-7-812-6559</span>
+                        </li>
+                        <li>
+                            <span class="material-symbols-outlined">mail</span>
+                            <span>sales@yottacontrol.com.tw</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">&copy; 2026 Yottacontrol. 保留所有權利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../Html_Data/js/i18n.js?v=12"></script>
+    <script src="../Html_Data/js/message.js?v=12"></script>
+    <script src="../Html_Data/js/data.js?v=12"></script>
+    <script src="../Html_Data/js/common.js?v=12"></script>
+    <script src="../Html_Data/js/script.js?v=12"></script>
+</body>
+</html>

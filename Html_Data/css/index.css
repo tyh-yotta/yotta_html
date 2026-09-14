@@ -294,8 +294,7 @@ ul {
     box-shadow: var(--shadow-sm);
     padding: 25px;
     height: fit-content;
-    position: sticky;
-    top: 100px;
+    position: static;          /* 側邊欄隨頁面一起捲動 (原本 sticky 會固定在左側不動) */
     border: 1px solid var(--border-color);
 }
 
@@ -1033,13 +1032,17 @@ ul {
     text-decoration: none;
     border-radius: 4px;
     transition: all 0.2s;
+    font-weight: 500;
+    white-space: nowrap;        /* 子項目一律單行，過長以 … 截斷 */
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .sub-menu li a:hover,
 .sub-menu li a.active {
     background: var(--bg-hover);
     color: var(--primary-color);
-    font-weight: 600;
+    font-weight: 500;           /* 滑鼠移上去不加粗，避免文字變寬而換行 */
 }
 
 /* Spec Table */
@@ -1297,4 +1300,44 @@ ul {
     font-size: 1.05rem;
     line-height: 1.7;
     padding-left: 38px;
+}
+
+/* 閘道器新品標籤 (型號表) */
+.gw-new { display: inline-block; background: #d32f2f; color: #fff; font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 10px; margin-left: 6px; vertical-align: middle; letter-spacing: 1px; }
+
+/* 系列頁：規格書 (PDF) 欄 */
+.spec-table.has-ds th:nth-child(1), .spec-table.has-ds td:nth-child(1) { width: 15%; }
+.spec-table.has-ds th:nth-child(2), .spec-table.has-ds td:nth-child(2) { width: 12%; }
+.spec-table.has-ds th:nth-child(3), .spec-table.has-ds td:nth-child(3) { width: 19%; }
+.spec-table.has-ds th:nth-child(4), .spec-table.has-ds td:nth-child(4) { width: 12%; }
+.spec-table.has-ds th:nth-child(5), .spec-table.has-ds td:nth-child(5) { width: 12%; }
+.spec-table.has-ds th:nth-child(6), .spec-table.has-ds td:nth-child(6) { width: 14%; }
+.spec-table.has-ds th:nth-child(7), .spec-table.has-ds td:nth-child(7) { width: 16%; }
+.ds-cell a { display: inline-block; margin: 2px 4px 2px 0; padding: 2px 8px; border: 1px solid var(--primary-color); border-radius: 12px; color: var(--primary-color); font-size: 0.8rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.ds-cell a:hover { background: var(--primary-color); color: #fff; }
+
+/* A-80x 範例列表 */
+.ex-table th:nth-child(1), .ex-table td:nth-child(1) { width: 50% !important; }
+.ex-table th:nth-child(2), .ex-table td:nth-child(2) { width: 25% !important; }
+.ex-table th:nth-child(3), .ex-table td:nth-child(3) { width: 25% !important; }
+.ex-link { display: inline-flex; align-items: center; gap: 4px; color: var(--accent-color); text-decoration: none; font-weight: 600; }
+.ex-link:hover { color: var(--primary-color); }
+.ex-link .material-symbols-outlined { font-size: 18px; }
+
+/* ===================== 左右分欄各自捲動 (產品頁) =====================
+   桌機寬度時，側邊欄與右側內容各自成為獨立捲動區，滑鼠在哪一邊、滾輪就只捲那一邊。
+   --pane-top 由 common.js 依實際 navbar + page-header 高度計算。 */
+@media (min-width: 993px) {
+    .main-layout.split-scroll { align-items: flex-start; }
+    .main-layout.split-scroll .sidebar,
+    .main-layout.split-scroll .content-area {
+        position: sticky;
+        top: var(--pane-top, 130px);
+        max-height: calc(100vh - var(--pane-top, 130px) - 12px);
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;   /* 捲到底時不會連動整頁 */
+        scrollbar-width: thin;
+    }
+    .main-layout.split-scroll .content-area { padding-right: 24px; }
 }

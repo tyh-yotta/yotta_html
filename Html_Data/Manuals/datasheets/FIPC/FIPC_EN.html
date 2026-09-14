@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIPC Datasheet</title>
+<style>
+  :root{ --accent:#2aa99e; --tbl-head:#4f81bd; --tbl-label:#dce6f1; --tbl-zebra:#eef3fa; --tbl-line:#9fb6d6; --ink:#1a1a1a; --muted:#555; --highlight:#c00000; }
+  @page{ size:A4 portrait; margin:12mm 12mm 10mm 12mm; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{ font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif; color:var(--ink); background:#e9eaee; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .sheet{ width:186mm; min-height:273mm; margin:10mm auto; background:#fff; box-shadow:0 2px 14px rgba(0,0,0,.18); padding:0; }
+  .sheet + .sheet{ break-before:page; }
+  @media print{ body{ background:#fff; } .sheet{ width:auto; min-height:auto; margin:0; box-shadow:none; } }
+  .cat{ font-size:17pt; font-weight:700; line-height:1.25; }
+  .subcat{ font-size:11pt; color:var(--muted); margin:1mm 0 2.5mm; }
+  .banner{ background:var(--accent); color:#fff; font-size:19pt; font-weight:800; letter-spacing:.5px; text-align:center; padding:2.4mm 0; border-radius:1px; }
+  .body{ display:flex; gap:6mm; margin-top:3mm; }
+  .overview{ flex:1 1 58%; min-width:0; }
+  .media{ flex:0 0 38%; display:flex; flex-direction:column; align-items:center; }
+  .overview h2{ font-size:12pt; font-weight:700; margin:0 0 1.5mm; }
+  .overview ul{ list-style:none; margin:0; padding:0; }
+  .overview li{ font-size:9.3pt; line-height:1.5; }
+  .overview li::before{ content:"\203B"; margin-right:1mm; }
+  .overview li.hl{ color:var(--highlight); font-weight:700; text-decoration:underline; }
+  .overview li .emph{ font-size:1.3em; font-weight:800; letter-spacing:.2px; }
+  .media img{ display:block; width:100%; max-height:108mm; object-fit:contain; border:1px solid #ccc; }
+  .media .cap{ font-size:8.5pt; color:var(--muted); margin-top:1.5mm; text-align:center; }
+  .media .ph{ width:100%; height:95mm; border:1.5px dashed #b9b9b9; background:#f6f7f9; color:#8a8f98; display:flex; align-items:center; justify-content:center; text-align:center; font-size:9pt; padding:4mm; }
+  table.spec{ width:100%; border-collapse:collapse; margin-top:4mm; font-size:8.8pt; line-height:1.35; }
+  table.spec th, table.spec td{ border:1px solid var(--tbl-line); padding:1.5mm 2mm; vertical-align:middle; }
+  table.spec tr.thead th{ background:var(--tbl-head); color:#fff; font-size:11pt; text-align:left; }
+  table.spec td.lbl{ background:var(--tbl-label); font-weight:700; width:34%; white-space:nowrap; }
+  body.twocol table.spec tbody tr:nth-child(even):not(.grp) td:not(.lbl){ background:var(--tbl-zebra); }
+  table.spec tbody tr.grp td{ background:var(--tbl-head); color:#fff; font-weight:700; font-size:9.5pt; letter-spacing:.3px; }
+  body.twocol table.spec td.lbl{ width:16%; white-space:normal; }
+  body.twocol table.spec td{ font-size:8.2pt; }
+  table.spec td.e{ background:#fff !important; }
+  .footer{ text-align:center; color:var(--muted); font-size:8.5pt; margin-top:4mm; }
+  .footer a{ color:var(--muted); text-decoration:none; }
+  .year{ text-align:right; color:var(--muted); font-size:8pt; margin-top:1.5mm; }
+  .map-title{ font-size:16pt; font-weight:800; margin:0 0 1mm; }
+  .map-title .scope{ font-size:9pt; font-weight:400; color:#333; }
+  table.map{ width:100%; border-collapse:collapse; font-size:8pt; line-height:1.3; margin-top:2.5mm; }
+  table.map th, table.map td{ border:1px solid var(--tbl-line); padding:1mm 1.6mm; vertical-align:middle; }
+  table.map caption{ caption-side:top; background:#dbe5f1; font-weight:700; font-size:9.5pt; padding:1.2mm; text-align:center; border:1px solid var(--tbl-line); border-bottom:none; }
+  table.map thead th{ background:var(--tbl-head); color:#fff; text-align:left; }
+  table.map thead{ display:table-header-group; }
+  table.map tr{ break-inside:avoid; }
+  table.map td.c, table.map th.c{ text-align:center; white-space:nowrap; }
+  table.map tbody tr:nth-child(even) td{ background:var(--tbl-zebra); }
+  .map-gap{ height:4mm; }
+  body.compact table.spec{ font-size:7.4pt; margin-top:2.5mm; }
+  body.compact table.spec th, body.compact table.spec td{ padding:0.6mm 2mm; }
+  body.compact table.spec tr.thead th{ font-size:9.5pt; }
+  body.compact table.spec tbody tr.grp td{ font-size:8pt; }
+  body.compact .media img{ max-height:80mm; }
+  body.compact .overview li{ font-size:8.2pt; line-height:1.3; }
+  body.compact .body{ margin-top:2mm; }
+  body.compact .banner{ padding:1.8mm 0; }
+  body.twocol .media img{ max-height:70mm; }
+  body.twocol .footer{ margin-top:2mm; }
+  body.twocol .year{ margin-top:0.4mm; font-size:7.5pt; }
+  body.twocol .media img{ max-height:66mm; }
+  body.twocol table.spec{ margin-top:1.5mm; }
+  body.tightmap table.map{ line-height:1.25; }
+</style>
+
+<style>.overview li{ padding-left:4.2mm; text-indent:-4.2mm; } body.twocol table.spec{ margin-top:8mm; }</style>
+</head>
+<body class="compact twocol">
+
+<div class="sheet">
+  <div class="cat">Industrial PC</div>
+  <div class="subcat">ARM Quad-Core SCADA IPC (Debian + FUXA + Node-RED)</div>
+  <div class="banner">FIPC</div>
+  <div class="body">
+    <div class="overview">
+      <h2>&#9679; Overview</h2>
+      <ul>
+        <li>ARM-based high-performance IoT Box PC with open platform design</li>
+        <li>TI ARM Cortex-A53 Quad Core processor at 1.4GHz</li>
+        <li>Onboard LPDDR4 2GB RAM and 32GB eMMC storage</li>
+        <li>4 × RS-485 2-wire serial ports</li>
+        <li>1 × GbE Ethernet port (10/100/1000)</li>
+        <li>2 × USB 2.0 Type A</li>
+        <li>1 × HDMI (Type-A) up to 1920 × 1080 at 60Hz</li>
+        <li>1 × SPE Single-Pair Ethernet with power-over-data-line</li>
+        <li>Built-in Wi-Fi 2.4G / 5G with 2 × 8dBi antennas (SMA)</li>
+        <li>Built-in GPU, RTC and Watch Dog Timer</li>
+        <li>FAN-less natural air cooling, DIN rail / wall mounting</li>
+        <li>IEC/EN 61131-2 compliant vibration and shock resistance</li>
+        <li>For renewable energy, EV charger, smart city and factory applications</li>
+        <li>Operating temperature −10 to +55 °C</li>
+        <li class="hl">Built-in editor platform &quot;<span class="emph">FUXA + Node-RED</span>&quot;</li>
+      </ul>
+    </div>
+    <div class="media">
+      <img class="photo" src="img/FIPC.png" alt="FIPC product photo" onerror="this.style.display=&#39;none&#39;;this.nextElementSibling.style.display=&#39;flex&#39;;"><div class="ph" style="display:none">img/FIPC.png</div>
+      <div class="cap">FIPC ARM Quad-Core SCADA IPC</div>
+    </div>
+  </div>
+  <table class="spec">
+      <tr class="thead"><th>Model</th><th colspan="3">FIPC</th></tr>
+      <tbody>
+      <tr class="grp"><td colspan="4">Processor System</td></tr>
+      <tr><td class="lbl">CPU</td><td>TI ARM Cortex-A53 Quad Core 1.4GHz</td><td class="lbl">Main Memory</td><td>LPDDR4 2GB</td></tr>
+      <tr><td class="lbl">Main Storage</td><td>32GB eMMC (onboard)</td><td class="lbl">Sub Storage</td><td>USB flash drive</td></tr>
+      <tr><td class="lbl">GPU</td><td>PowerVR Rogue AXE-1-16M (500 MTexels/s, &gt;8 GFLOPs)</td><td class="lbl">RTC</td><td>Built-in</td></tr>
+      <tr><td class="lbl">WDT</td><td>Supports Watch Dog Timer</td><td class="lbl e"></td><td class="e"></td></tr>
+      <tr class="grp"><td colspan="4">I/O Interfaces</td></tr>
+      <tr><td class="lbl">USB</td><td>2 × USB 2.0 Type A</td><td class="lbl">Ethernet</td><td>1 × GbE</td></tr>
+      <tr><td class="lbl">Serial</td><td>4 × RS-485 2-wire</td><td class="lbl">Display Output</td><td>1 × HDMI up to 1920 × 1080 at 60Hz</td></tr>
+      <tr><td class="lbl">Wi-Fi</td><td>Wi-Fi (2.4G / 5G) + 2 × 8dBi antennas (SMA)</td><td class="lbl">SPE</td><td>1 × Single-Pair Ethernet with power-over-data-line</td></tr>
+      <tr><td class="lbl">Power Supply</td><td>24 VDC (Max 10W)</td><td class="lbl e"></td><td class="e"></td></tr>
+      <tr class="grp"><td colspan="4">Mechanical and Environmental</td></tr>
+      <tr><td class="lbl">Cooling Method</td><td>FAN-less natural air cooling</td><td class="lbl">Mounting</td><td>DIN rail / Wall</td></tr>
+      <tr><td class="lbl">Outline Dimension</td><td>150 (L) × 120 (W) × 50 (H) mm</td><td class="lbl">Operating Temp.</td><td>−10 to +55 °C</td></tr>
+      <tr><td class="lbl">Storage Temp.</td><td>−25 to +85 °C</td><td class="lbl e"></td><td class="e"></td></tr>
+      <tr><td class="lbl">Vibration Resistance</td><td colspan="3">IEC/EN 61131-2 compliant; 5 to 9 Hz single amplitude 3.5 mm; 9 to 150 Hz fixed acceleration 9.8 m/s²; X, Y, Z for 10 cycles</td></tr>
+      <tr><td class="lbl">Shock Resistance</td><td colspan="3">IEC/EN 61131-2 compliant; 147 m/s², X, Y, Z directions for 3 times</td></tr>
+      <tr><td class="lbl">Electrical Fast Transient</td><td colspan="3">IEC/EN 61000-4-4; Burst immunity 2 kV: Power port, 1 kV: Signal ports</td></tr>
+      <tr><td class="lbl">ESD Immunity</td><td colspan="3">IEC/EN 61000-4-2 Level 3; Contact discharge 6 kV, Air discharge 8 kV</td></tr>
+      </tbody>
+  </table>
+  <div class="footer">For more information, please visit <a href="https://www.yottacontrol.com">www.yottacontrol.com</a></div>
+</div>
+</body>
+</html>
